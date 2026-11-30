@@ -2,6 +2,8 @@
 
 Aplicacion de escritorio con Electron y TypeScript para administrar alumnos. El backend usa Ruby, Sinatra y SQLite; la base de datos se crea localmente al iniciar el backend.
 
+Consulta el [Manual de usuario](./MANUAL_USUARIO.md) para ver los pasos de instalación y uso.
+
 ## Requisitos
 
 - Node.js 22.12 o posterior y npm
