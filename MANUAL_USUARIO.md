@@ -45,6 +45,17 @@ El comando compila el código TypeScript, inicia el backend local y abre la vent
 
 Al iniciar por primera vez, el backend crea la base de datos SQLite local y la tabla donde se guardan los registros.
 
+### Crear la base de datos desde la consola
+
+La creación es automática al iniciar la aplicación. Si quieres crear la base de datos manualmente, abre PowerShell en la carpeta raíz del proyecto y ejecuta:
+
+```powershell
+cd .\backend
+bundle exec ruby -e "require './database'; puts 'Base de datos y tabla listas'"
+```
+
+El comando crea `backend\alumnos.db` y la tabla `students` si todavía no existen. No elimina los datos que ya estén guardados.
+
 ## 5. Conocer la pantalla principal
 
 La pantalla principal muestra la lista de alumnos en una tabla con las columnas:
