@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Alumnos</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 38px 12px;
+      background: #f5f5f5;
+      color: #111827;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .container { width: 100%; }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 38px;
+    }
+    h1 {
+      margin: 0;
+      color: #111827;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+    button {
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+    }
+    #newStudentBtn {
+      min-width: 153px;
+      height: 31px;
+      padding: 0 16px;
+      background: #087bd2;
+      color: white;
+      font-size: 16px;
+    }
+    #newStudentBtn:hover { background: #066bb8; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: white;
+      border: 1px solid #d8d8d8;
+    }
+    th {
+      height: 38px;
+      padding: 0 10px;
+      background: #1f1f1f;
+      color: white;
+      text-align: left;
+      font-size: 14px;
+      border-right: 1px solid #cfcfcf;
+    }
+    td {
+      height: 52px;
+      padding: 8px 10px;
+      border-right: 1px solid #ececec;
+      border-bottom: 1px solid #ececec;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+    th:last-child, td:last-child { border-right: 0; }
+    th:nth-child(1) { width: 37%; }
+    th:nth-child(2) { width: 16%; }
+    th:nth-child(3) { width: 14.5%; }
+    th:nth-child(4) { width: 15.5%; }
+    th:nth-child(5) { width: 17%; }
+    .action-btn {
+      height: 27px;
+      margin-right: 6px;
+      padding: 0 8px;
+      color: white;
+      font-size: 12px;
+      line-height: 27px;
+    }
+    .btn-view { background: #7bb9ef; color: #111827; }
+    .btn-edit { background: #ffc107; color: #111827; }
+    .btn-del { background: #ef9999; color: #111827; }
+    .empty-row td {
+      height: 52px;
+      color: #777;
+      text-align: center;
+    }
+    dialog {
+      width: min(520px, calc(100vw - 32px));
+      border: 0;
+      border-radius: 6px;
+      padding: 0;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.32); }
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: #1f1f1f;
+      color: white;
+    }
+    .dialog-header h2 { margin: 0; font-size: 18px; }
+    .close-btn { background: transparent; color: white; font-size: 20px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 16px;
+    }
+    .form-grid label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 700; }
+    input, select {
+      width: 100%;
+      height: 36px;
+      border: 1px solid #bfc5cc;
+      border-radius: 4px;
+      padding: 7px 9px;
+      font-family: inherit;
+    }
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 0 16px 16px;
+    }
+    #submitBtn { background: #087bd2; color: white; padding: 8px 12px; }
+    #cancelBtn { background: #737373; color: white; padding: 8px 12px; }
+    .details { padding: 16px; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Lista de Alumnos</h1>
+      <button type="button" id="newStudentBtn">Nuevo Alumno</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Acciones</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Edad</th>
+          <th>Correo</th>
+        </tr>
+      </thead>
+      <tbody id="studentsTableBody"></tbody>
+    </table>
+  </div>
+
+  <dialog id="studentDialog">
+    <div class="dialog-header">
+      <h2 id="dialogTitle">Nuevo Alumno</h2>
+      <button type="button" class="close-btn" id="closeDialog" aria-label="Cerrar">&times;</button>
+    </div>
+    <form id="studentForm">
+      <input type="hidden" id="studentId">
+      <div class="form-grid">
+        <div>
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" placeholder="Nombre" required>
+        </div>
+        <div>
+          <label for="carrera">Apellido</label>
+          <input type="text" id="carrera" placeholder="Apellido" required>
+        </div>
+        <div>
+          <label for="promedio">Edad</label>
+          <input type="number" id="promedio" placeholder="Edad" min="1" max="100" required>
+        </div>
+        <div>
+          <label for="matricula">Correo</label>
+          <input type="email" id="matricula" placeholder="correo@example.com" required>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" id="cancelBtn">Cancelar</button>
+        <button type="submit" id="submitBtn">Registrar Alumno</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="viewDialog">
+    <div class="dialog-header">
+      <h2>Detalles del alumno</h2>
+      <button type="button" class="close-btn" id="closeViewDialog" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="details" id="studentDetails"></div>
+  </dialog>
+  <script src="./dist/renderer.js"></script>
+</body>
+</html>

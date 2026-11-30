@@ -1,0 +1,8 @@
+source 'https://rubygems.org'
+gem 'sinatra'
+gem 'sinatra-contrib'
+gem 'rack-cors'
+gem 'rackup'
+gem 'sequel'
+gem 'sqlite3'
+gem 'puma'
